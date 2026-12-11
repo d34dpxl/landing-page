@@ -1,0 +1,209 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kestrel Systems — Deterministic Software Engineering</title>
+  <link rel="stylesheet" href="{% static 'style.css'%}">
+</head>
+<body>
+
+  <header>
+    <nav aria-label="Primary Navigation">
+      <a href="#"><strong>Kestrel Systems</strong></a>
+      <ul>
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#products">Software</a></li>
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#pricing">Licensing</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero Section -->
+    <section id="hero">
+      <h1>Software that does exactly what you told it to do. Every single time.</h1>
+      <p>We build fast, auditable, and strictly deterministic tools for teams tired of hallucinating workflows, bloated cloud wrappers, and unpredictable latency.</p>
+      <p>
+        <a href="#products">Explore Our Software</a>
+        &nbsp;|&nbsp;
+        <a href="#philosophy">Read the Manifesto</a>
+      </p>
+      <hr>
+    </section>
+
+    <!-- Core Philosophy -->
+    <section id="philosophy">
+      <h2>Why No AI?</h2>
+      <p>Modern software has traded reliability for novelty. At Kestrel Systems, every line of code is written by engineers, compiled to native machine code, and verified by formal logic.</p>
+      <ul>
+        <li>
+          <strong>Zero Hallucinations:</strong> A query returns the exact records that match your predicate—never an approximation or a plausible guess.
+        </li>
+        <li>
+          <strong>Sub-Millisecond Execution:</strong> No network round-trips to third-party inference APIs. Everything runs directly on your hardware.
+        </li>
+        <li>
+          <strong>Complete Data Sovereignty:</strong> Your files, databases, and telemetry never leave your local machine or private infrastructure.
+        </li>
+        <li>
+          <strong>Predictable Resource Usage:</strong> Flat memory footprints and clear algorithmic complexity instead of runaway GPU bills.
+        </li>
+      </ul>
+      <hr>
+    </section>
+
+    <!-- Software Suite -->
+    <section id="products">
+      <h2>Our Software Suite</h2>
+      <p>Standalone, single-binary tools built in C and Rust with zero external runtime dependencies.</p>
+
+      <article>
+        <h3>1. Kestrel Ledger</h3>
+        <p>A plain-text double-entry accounting engine capable of reconciling 10 million transactions in under 400 milliseconds.</p>
+        <ul>
+          <li>CLI and native desktop interface</li>
+          <li>Git-friendly file format</li>
+          <li>Strict schema validation</li>
+        </ul>
+        <p><a href="#contact">Download Ledger v2.4</a></p>
+      </article>
+
+      <article>
+        <h3>2. VaultFS</h3>
+        <p>An encrypted, offline-first document indexing and full-text search engine using classic inverted indexes and BM25 ranking.</p>
+        <ul>
+          <li>Exact boolean and regex search</li>
+          <li>Hardware-accelerated AES-256-GCM encryption</li>
+          <li>Zero background telemetry</li>
+        </ul>
+        <p><a href="#contact">Download VaultFS v1.9</a></p>
+      </article>
+
+      <article>
+        <h3>3. Chronos Queue</h3>
+        <p>A fault-tolerant, single-node job scheduler and message broker designed for embedded systems and bare-metal servers.</p>
+        <ul>
+          <li>ACID-compliant write-ahead logging</li>
+          <li>Deterministic replay and debugging</li>
+          <li>Under 4 MB static binary size</li>
+        </ul>
+        <p><a href="#contact">Download Chronos v3.1</a></p>
+      </article>
+      <hr>
+    </section>
+
+    <!-- Technical Comparison -->
+    <section id="architecture">
+      <h2>Deterministic vs. Probabilistic Stack</h2>
+      <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>Kestrel Software</th>
+            <th>Typical "AI-Powered" SaaS</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Output Consistency</td>
+            <td>100% reproducible</td>
+            <td>Varies by temperature &amp; model drift</td>
+          </tr>
+          <tr>
+            <td>Offline Capability</td>
+            <td>Full functionality air-gapped</td>
+            <td>Requires constant internet access</td>
+          </tr>
+          <tr>
+            <td>Average Latency</td>
+            <td>&lt; 2 ms</td>
+            <td>800 ms – 12,000 ms</td>
+          </tr>
+          <tr>
+            <td>Auditability</td>
+            <td>Full source &amp; stack traces</td>
+            <td>Opaque neural weights</td>
+          </tr>
+          <tr>
+            <td>Pricing Model</td>
+            <td>One-time perpetual license</td>
+            <td>Recurring seat + token overages</td>
+          </tr>
+        </tbody>
+      </table>
+      <hr>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <h2>Honest, Perpetual Licensing</h2>
+      <p>Buy it once. Own the binary forever. No subscriptions, no token credits, no forced cloud accounts.</p>
+
+      <article>
+        <h3>Individual License — $79</h3>
+        <p>For independent developers, researchers, and solo operators.</p>
+        <ul>
+          <li>Use on up to 3 personal workstations</li>
+          <li>All minor and major v2 updates included</li>
+          <li>Offline license key activation</li>
+        </ul>
+      </article>
+
+      <article>
+        <h3>Team &amp; Enterprise — $490</h3>
+        <p>For engineering organizations requiring source audits and SLA support.</p>
+        <ul>
+          <li>Unlimited internal seats and servers</li>
+          <li>Full auditable C/Rust source code access</li>
+          <li>Direct email support from core engineers</li>
+        </ul>
+      </article>
+      <hr>
+    </section>
+
+    <!-- Newsletter / Contact Form -->
+    <section id="contact">
+      <h2>Request Evaluation Binaries</h2>
+      <p>Get direct download links for Linux, macOS, and Windows, plus our technical whitepaper.</p>
+      <form action="#" method="post">
+        <p>
+          <label for="name">Full Name</label><br>
+          <input type="text" id="name" name="name" placeholder="Ada Lovelace" required>
+        </p>
+        <p>
+          <label for="email">Work Email</label><br>
+          <input type="email" id="email" name="email" placeholder="ada@analyticalengine.org" required>
+        </p>
+        <p>
+          <label for="platform">Target Operating System</label><br>
+          <select id="platform" name="platform">
+            <option value="linux">Linux (x86_64 / ARM64)</option>
+            <option value="macos">macOS (Apple Silicon / Intel)</option>
+            <option value="windows">Windows (x64)</option>
+            <option value="bsd">FreeBSD / OpenBSD</option>
+          </select>
+        </p>
+        <p>
+          <label for="notes">Use Case (Optional)</label><br>
+          <textarea id="notes" name="notes" rows="4" cols="40" placeholder="Tell us what you are building..."></textarea>
+        </p>
+        <p>
+          <button type="submit">Send Binaries</button>
+        </p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <hr>
+    <p>&copy; 2026 Kestrel Systems Inc. Hand-crafted in plain HTML. No trackers, no cookies, no neural networks.</p>
+  </footer>
+
+</body>
+</html>

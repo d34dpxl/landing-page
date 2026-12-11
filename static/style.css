@@ -1,0 +1,556 @@
+/* Kestrel Systems — style.css
+   Place in your Django static folder, e.g. static/style.css */
+
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap");
+
+/* ---------- Tokens ---------- */
+:root {
+  --paper: #f7f8fa;
+  --surface: #ffffff;
+  --ink: #101b2d;
+  --slate: #4a5668;
+  --line: #d6dbe3;
+  --blue: #1d4f9c;
+  --blue-dark: #153b78;
+  --gold: #d9a21b;
+
+  --font-body: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-head: "Source Serif 4", Georgia, "Times New Roman", serif;
+
+  --wrap: 72rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --section-space: clamp(4rem, 9vw, 7rem);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 1rem;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5.5vw, 4rem);
+  max-width: 20ch;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 65ch;
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--blue-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The page uses sections, borders and spacing instead of <hr> */
+hr {
+  display: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Header / nav ---------- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(247, 248, 250, 0.92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+
+nav {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0.9rem var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+nav > a {
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+}
+
+nav ul a {
+  color: var(--slate);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+nav ul a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--gold);
+}
+
+/* ---------- Layout ---------- */
+main > section {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: var(--section-space) var(--gutter);
+}
+
+main > section + section {
+  border-top: 1px solid var(--line);
+}
+
+main > section > p:first-of-type:not(:only-of-type) {
+  color: var(--slate);
+}
+
+/* ---------- Hero ---------- */
+#hero {
+  padding-top: clamp(4rem, 10vw, 8rem);
+  padding-bottom: clamp(4rem, 10vw, 8rem);
+}
+
+#hero > p:first-child {
+  display: inline-block;
+  margin-bottom: 1.75rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid var(--gold);
+  color: var(--slate);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+#hero > p:nth-of-type(2) {
+  font-size: 1.25rem;
+  color: var(--slate);
+  margin-top: 1.5rem;
+  max-width: 58ch;
+}
+
+/* Hero buttons: the "|" text between the links is hidden */
+#hero > p:last-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 2.25rem;
+  max-width: none; /* the global 65ch limit resolves to 0 here because font-size is 0 */
+  font-size: 0;
+}
+
+#hero > p:last-of-type a {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+#hero > p:last-of-type a:first-child {
+  background: var(--ink);
+  color: #fff;
+  padding: 0.85rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+#hero > p:last-of-type a:first-child:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* ---------- Philosophy ---------- */
+#philosophy > p {
+  font-size: 1.15rem;
+  color: var(--slate);
+}
+
+#philosophy ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0;
+  margin-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+#philosophy li {
+  padding: 1.5rem 2rem 1.5rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--slate);
+}
+
+#philosophy li strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+  font-size: 1.1rem;
+}
+
+/* ---------- Products ---------- */
+#products {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 2rem;
+}
+
+#products > h2,
+#products > p {
+  grid-column: 1 / -1;
+}
+
+#products > p {
+  color: var(--slate);
+  margin-bottom: 2.5rem;
+}
+
+#products article {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--ink);
+}
+
+#products article p {
+  color: var(--slate);
+}
+
+#products article ul {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+#products article li {
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 0.97rem;
+}
+
+#products article li:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+#products article > p:last-child {
+  margin: auto 0 0;
+}
+
+#products article > p:last-child a {
+  display: inline-block;
+  padding: 0.65rem 1.1rem;
+  border: 1.5px solid var(--blue);
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#products article > p:last-child a:hover {
+  background: var(--blue);
+  color: #fff;
+}
+
+/* ---------- Comparison table ---------- */
+#architecture > h2 {
+  margin-bottom: 2rem;
+}
+
+table {
+  width: 100%;
+  border: 0;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-top: 3px solid var(--ink);
+  font-size: 0.98rem;
+}
+
+th,
+td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+thead th {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+
+tbody td:first-child {
+  font-weight: 600;
+}
+
+tbody td:nth-child(2) {
+  color: var(--blue-dark);
+  font-weight: 600;
+  background: rgba(29, 79, 156, 0.05);
+}
+
+tbody td:nth-child(3) {
+  color: var(--slate);
+}
+
+/* ---------- Pricing ---------- */
+#pricing {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 2rem;
+}
+
+#pricing > h2,
+#pricing > p {
+  grid-column: 1 / -1;
+}
+
+#pricing > p {
+  color: var(--slate);
+  margin-bottom: 2.5rem;
+}
+
+#pricing article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 4px;
+  padding: 2rem;
+}
+
+#pricing article:last-of-type {
+  border-top-color: var(--ink);
+}
+
+#pricing article > p {
+  color: var(--slate);
+}
+
+#pricing article ul {
+  list-style: none;
+  margin-top: 1.25rem;
+}
+
+#pricing article li {
+  position: relative;
+  padding: 0.55rem 0 0.55rem 1.6rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.97rem;
+}
+
+#pricing article li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 1.05rem;
+  width: 0.5rem;
+  height: 0.3rem;
+  border-left: 2px solid var(--blue);
+  border-bottom: 2px solid var(--blue);
+  transform: rotate(-45deg);
+}
+
+/* ---------- Contact form ---------- */
+#contact > p {
+  color: var(--slate);
+}
+
+form {
+  max-width: 34rem;
+  margin-top: 2rem;
+}
+
+form p {
+  margin-bottom: 1.25rem;
+  max-width: none;
+}
+
+label {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid #b9c1ce;
+  border-radius: 4px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #8993a4;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: var(--slate);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(29, 79, 156, 0.2);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.85rem 1.75rem;
+  color: #fff;
+  background: var(--ink);
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+button:hover {
+  background: var(--blue);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+footer p {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 2rem var(--gutter);
+  font-size: 0.9rem;
+  color: var(--slate);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 60rem) {
+  #products {
+    grid-template-columns: 1fr;
+  }
+
+  #products article {
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media (max-width: 44rem) {
+  body {
+    font-size: 1rem;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  #philosophy ul,
+  #pricing {
+    grid-template-columns: 1fr;
+  }
+
+  #pricing article {
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  /* Let the comparison table scroll sideways instead of squashing */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
